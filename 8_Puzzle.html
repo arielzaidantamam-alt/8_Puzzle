@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Game 8 Puzzle dengan algoritma A* Search dan heuristik Manhattan Distance.">
+  <title>8 Puzzle — A* Search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="eyebrow">GAME DEVELOPMENT • ARTIFICIAL INTELLIGENCE</div>
+      <h1>8 <span>Puzzle</span></h1>
+      <p>Susun angka 1–8. Gunakan kemampuanmu atau biarkan algoritma A* mencari solusinya.</p>
+    </header>
+
+    <section class="game-layout" aria-label="Permainan 8 Puzzle">
+      <div class="game-card">
+        <div class="board-heading">
+          <div><span class="muted">STATUS PERMAINAN</span><strong id="statusText">Siap dimainkan</strong></div>
+          <div class="move-pill">Langkah <strong id="moveCount">0</strong></div>
+        </div>
+
+        <div id="board" class="board" role="group" aria-label="Papan 8 Puzzle"></div>
+
+        <div class="controls">
+          <button id="shuffleBtn" class="button primary">Acak puzzle</button>
+          <button id="resetBtn" class="button secondary">Reset</button>
+          <button id="solveBtn" class="button solve">✨ Auto Solve A*</button>
+        </div>
+        <div class="hint" id="hintText">Geser angka yang berada tepat di sebelah kotak kosong.</div>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel">
+          <h2>Target susunan</h2>
+          <div class="target-grid" aria-label="Susunan tujuan">
+            <span>1</span><span>2</span><span>3</span>
+            <span>4</span><span>5</span><span>6</span>
+            <span>7</span><span>8</span><span class="empty-target"> </span>
+          </div>
+          <div class="mini-stats">
+            <div><span>Waktu bermain</span><strong id="timer">00:00</strong></div>
+            <div><span>Status</span><strong id="solvedLabel">Belum selesai</strong></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Hasil A* Search</h2>
+          <div class="metric-list">
+            <div><span>Langkah solusi</span><strong id="solutionLength">—</strong></div>
+            <div><span>Node diperiksa</span><strong id="expandedNodes">—</strong></div>
+            <div><span>Waktu pencarian</span><strong id="searchTime">—</strong></div>
+            <div><span>Heuristik</span><strong>Manhattan</strong></div>
+          </div>
+          <p class="small-note">A* menggunakan f(n) = g(n) + h(n), dengan h(n) berupa Manhattan Distance.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Statistik problem solving</h2>
+          <div class="metric-list">
+            <div><span>Total percobaan AI</span><strong id="aiAttempts">0</strong></div>
+            <div><span>Berhasil diselesaikan</span><strong id="aiSuccess">0</strong></div>
+            <div><span>Gagal diselesaikan</span><strong id="aiFailed">0</strong></div>
+            <div><span>Keberhasilan AI</span><strong id="successRate">0%</strong></div>
+          </div>
+          <button id="clearStatsBtn" class="text-button">Reset statistik</button>
+        </section>
+      </aside>
+    </section>
+
+    <footer>8 Puzzle • JavaScript • A* Search • Manhattan Distance</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
